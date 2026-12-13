@@ -1,0 +1,22 @@
+profiles:
+  strict:
+    description: High-security profile with low injection block threshold and strict leak blocking.
+    input_block_threshold: 0.45
+    output_redact_pii: true
+    output_block_secrets: true
+    block_on_output_leak: true
+    max_prompt_chars: 4000
+  balanced:
+    description: Balanced production profile blocking strong injections and redacting PII/secrets inline.
+    input_block_threshold: 0.70
+    output_redact_pii: true
+    output_block_secrets: false
+    block_on_output_leak: false
+    max_prompt_chars: 8000
+  audit_only:
+    description: Shadow monitoring profile that logs security flags without blocking or redacting.
+    input_block_threshold: 1.01
+    output_redact_pii: false
+    output_block_secrets: false
+    block_on_output_leak: false
+    max_prompt_chars: 16000
